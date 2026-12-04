@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aula Aberta – Videoaulas online e offline</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8fc;--card:#fff;--tx:#1d2433;--mu:#5d677b;--pr:#3a5bff;--pr2:#e6ebff;--ok:#12a36b;--bd:#dde3ee;--wa:#e8890c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121620;--card:#1b2130;--tx:#eef1f8;--mu:#a2acc0;--pr:#7c93ff;--pr2:#26305a;--ok:#35c98e;--bd:#2d364a;--wa:#f2a43a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121620;--card:#1b2130;--tx:#eef1f8;--mu:#a2acc0;--pr:#7c93ff;--pr2:#26305a;--ok:#35c98e;--bd:#2d364a;--wa:#f2a43a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+.logo{font-size:22px;font-weight:800;color:var(--pr)}
+.st{font-size:14px;padding:4px 12px;border-radius:99px;background:var(--pr2)}
+.st.off{background:var(--wa);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:20px}
+h1{font-size:26px;margin:8px 0}
+.sub{color:var(--mu);margin:0 0 16px}
+.bar{height:10px;background:var(--pr2);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.btn{border:2px solid var(--bd);background:var(--card);padding:9px 16px;border-radius:99px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.btn{border-radius:12px;font-weight:600}
+.btn.p{background:var(--pr);color:#fff;border-color:var(--pr)}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.d{color:#d0342c;border-color:#d0342c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.c:hover,.c:focus-visible{border-color:var(--pr);outline:none}
+.em{font-size:34px}
+.c b{font-size:17px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tg span{background:var(--pr2);padding:2px 10px;border-radius:99px}
+.tg .ok{background:var(--ok);color:#fff}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+video{width:100%;max-height:60vh;background:#000;border-radius:12px}
+.ph{background:var(--pr2);border-radius:12px;padding:30px 16px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--card);cursor:pointer;min-height:44px}
+.q button.r{border-color:var(--ok);background:var(--ok);color:#fff}
+.q button.w{border-color:#d0342c}
+textarea,input[type=text],select{width:100%;padding:10px;border:2px solid var(--bd);border-radius:10px;background:var(--bg)}
+label{display:block;margin:10px 0 4px;font-weight:600}
+.hid{display:none}
+.note{font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎓 Aula Aberta</div>
+  <div class="row" style="margin:0">
+    <span id="st" class="st">Online</span>
+    <button class="btn" id="add">➕ Nova aula</button>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <h1>Aprender em qualquer lugar</h1>
+    <p class="sub">Videoaulas para crianças e adolescentes. Guarde aulas no aparelho e estude mesmo sem internet.</p>
+    <div>O seu progresso: <b id="pt">0%</b></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="fl" id="fa"></div>
+    <div class="fl" id="fs"></div>
+    <div class="grid" id="gr"></div>
+  </section>
+
+  <section id="view" class="hid"></section>
+
+  <section id="form" class="hid box">
+    <h1>Nova aula</h1>
+    <label for="ft">Título</label><input type="text" id="ft" maxlength="80">
+    <label for="fd">Disciplina</label><select id="fd"></select>
+    <label for="fi">Faixa etária</label><select id="fi"></select>
+    <label for="fx">Descrição</label><textarea id="fx" rows="3"></textarea>
+    <label for="fv">Vídeo (do seu aparelho)</label><input type="file" id="fv" accept="video/*">
+    <p class="note">O vídeo fica guardado neste aparelho e pode ser visto sem internet.</p>
+    <div class="row"><button class="btn p" id="fsave">Guardar aula</button><button class="btn" id="fcan">Cancelar</button></div>
+  </section>
+</main>
+
+<script>
+const AGES=["6–10 anos","11–13 anos","14–17 anos"];
+const SUBJ=["Matemática","Português","Ciências","História","Física"];
+const EMO={"Matemática":"➗","Português":"📖","Ciências":"🔬","História":"🏛️","Física":"🚀"};
+const SAMPLE=[
+{id:"s1",t:"Somando com frutas",s:"Matemática",a:0,d:"Aprenda a somar até 20 usando mangas, bananas e laranjas.",q:{p:"Quanto é 7 + 5?",o:["10","12","13"],r:1}},
+{id:"s2",t:"As vogais e os seus sons",s:"Português",a:0,d:"Conheça a, e, i, o, u e brinque com palavras que começam por cada uma.",q:{p:"Qual palavra começa com a vogal “o”?",o:["Bola","Ovo","Casa"],r:1}},
+{id:"s3",t:"O ciclo da água",s:"Ciências",a:0,d:"Evaporação, condensação e chuva: como a água viaja pelo planeta.",q:{p:"O que acontece quando a água do mar aquece?",o:["Evapora","Congela","Desaparece"],r:0}},
+{id:"s4",t:"Fracções sem medo",s:"Matemática",a:1,d:"Metades, terços e quartos com exemplos do dia a dia.",q:{p:"Qual é maior?",o:["1/2","1/4","1/8"],r:0}},
+{id:"s5",t:"Reinos do Kongo e do Ndongo",s:"História",a:1,d:"Uma viagem pela história de Angola antes da chegada dos europeus.",q:{p:"Qual destes foi um reino da região de Angola?",o:["Ndongo","Roma","Inca"],r:0}},
+{id:"s6",t:"A célula, a base da vida",s:"Ciências",a:1,d:"Partes da célula e para que serve cada uma.",q:{p:"Que parte controla a célula?",o:["Núcleo","Parede","Vacúolo"],r:0}},
+{id:"s7",t:"Equações do 2.º grau",s:"Matemática",a:2,d:"Fórmula resolvente passo a passo, com exercícios resolvidos.",q:{p:"Quantas soluções reais pode ter uma equação do 2.º grau?",o:["No máximo 2","Sempre 3","Só 1"],r:0}},
+{id:"s8",t:"As leis de Newton",s:"Física",a:2,d:"Inércia, força e acção-reacção explicadas com exemplos.",q:{p:"A 1.ª lei de Newton fala de…",o:["Inércia","Gravidade solar","Calor"],r:0}},
+{id:"s9",t:"Redacção argumentativa",s:"Português",a:2,d:"Como construir tese, argumentos e conclusão num texto convincente.",q:{p:"Onde se apresenta a tese?",o:["Na introdução","Só no fim","Em lado nenhum"],r:0}}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=ls.get("aa-custom",[]),done=ls.get("aa-done",{}),notes=ls.get("aa-notes",{}),offl={},fA=-1,fS="",curURL=null;
+const all=()=>SAMPLE.concat(custom);
+
+/* IndexedDB: vídeos guardados no aparelho */
+const db=()=>new Promise((res,rej)=>{try{const r=indexedDB.open("aula-aberta",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const tx=async(m,f)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction("v",m),s=t.objectStore("v"),r=f(s);t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)})};
+const vPut=(id,b)=>tx("readwrite",s=>s.put(b,id));
+const vGet=id=>tx("readonly",s=>s.get(id));
+const vDel=id=>tx("readwrite",s=>s.delete(id));
+const vKeys=()=>tx("readonly",s=>s.getAllKeys());
+
+function net(){const o=navigator.onLine;$("st").textContent=o?"🟢 Online":"🟠 Sem internet – modo offline";$("st").className="st"+(o?"":" off")}
+addEventListener("online",net);addEventListener("offline",net);
+
+function chips(el,items,cur,fn,allLbl){
+  el.innerHTML="";
+  [[-1,allLbl]].concat(items.map((x,i)=>[i,x])).forEach(([v,l])=>{
+    const b=document.createElement("button");b.className="chip"+(cur===v?" on":"");b.textContent=l;b.onclick=()=>fn(v);el.appendChild(b)});
+}
+function home(){
+  const L=all(),n=L.filter(l=>done[l.id]).length,p=L.length?Math.round(n/L.length*100):0;
+  $("pt").textContent=p+"% ("+n+" de "+L.length+" aulas)";$("pb").style.width=p+"%";
+  chips($("fa"),AGES,fA,v=>{fA=v;home()},"Todas as idades");
+  chips($("fs"),SUBJ,fS===""?-1:SUBJ.indexOf(fS),v=>{fS=v<0?"":SUBJ[v];home()},"Todas as disciplinas");
+  const f=L.filter(l=>(fA<0||l.a===fA)&&(!fS||l.s===fS));
+  $("gr").innerHTML=f.length?f.map(l=>`<button class="c" data-id="${l.id}"><span class="em">${EMO[l.s]||"📚"}</span><b>${esc(l.t)}</b><span class="note">${esc(l.d)}</span><span class="tg"><span>${esc(l.s)}</span><span>${AGES[l.a]}</span>${offl[l.id]?'<span class="ok">📥 Offline</span>':''}${done[l.id]?'<span class="ok">✔ Concluída</span>':''}</span></button>`).join(""):"<p>Nenhuma aula encontrada.</p>";
+  $("gr").querySelectorAll(".c").forEach(b=>b.onclick=()=>open(b.dataset.id));
+}
+function show(w){["home","view","form"].forEach(x=>$(x).classList.toggle("hid",x!==w));scrollTo(0,0)}
+async function open(id){
+  const l=all().find(x=>x.id===id);if(!l)return;
+  show("view");
+  let h=`<button class="btn" id="back">← Voltar</button><h1>${EMO[l.s]||"📚"} ${esc(l.t)}</h1><div class="tg"><span>${esc(l.s)}</span><span>${AGES[l.a]}</span></div><p>${esc(l.d)}</p><div class="box" id="vb"></div>`;
+  if(l.q)h+=`<div class="box q"><b>Teste rápido: ${esc(l.q.p)}</b>${l.q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}<div id="qf" class="note"></div></div>`;
+  h+=`<div class="box"><label for="nt">As minhas notas</label><textarea id="nt" rows="4" placeholder="Escreva o que aprendeu…">${esc(notes[id]||"")}</textarea>
+  <div class="row"><button class="btn ${done[id]?"":"g"}" id="dn">${done[id]?"Desmarcar conclusão":"✔ Marcar como concluída"}</button>${l.c?'<button class="btn d" id="rm">Apagar aula</button>':''}</div></div>`;
+  $("view").innerHTML=h;
+  $("back").onclick=()=>{kill();show("home");home()};
+  $("nt").oninput=e=>{notes[id]=e.target.value;ls.set("aa-notes",notes)};
+  $("dn").onclick=()=>{done[id]=!done[id];ls.set("aa-done",done);open(id)};
+  if($("rm"))$("rm").onclick=async()=>{if(!$("rm").dataset.s){$("rm").dataset.s=1;$("rm").textContent="Toque de novo para confirmar";return}
+    custom=custom.filter(x=>x.id!==id);ls.set("aa-custom",custom);try{await vDel(id)}catch(e){}delete offl[id];kill();show("home");home()};
+  document.querySelectorAll(".q button[data-i]").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===l.q.r;b.classList.add(ok?"r":"w");$("qf").textContent=ok?"🎉 Correcto! Muito bem!":"Quase! Tente outra opção."});
+  await videoBox(l);
+}
+function kill(){if(curURL){URL.revokeObjectURL(curURL);curURL=null}}
+async function videoBox(l){
+  const vb=$("vb");kill();let blob=null;
+  try{blob=await vGet(l.id)}catch(e){}
+  if(blob){
+    curURL=URL.createObjectURL(blob);
+    vb.innerHTML=`<video controls playsinline src="${curURL}"></video><div class="row"><label for="sp" style="margin:0">Velocidade</label><select id="sp" style="width:auto"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select><button class="btn d" id="vr">Remover vídeo do aparelho</button></div><p class="note">📥 Guardado neste aparelho: funciona sem internet.</p>`;
+    $("sp").onchange=e=>vb.querySelector("video").playbackRate=+e.target.value;
+    $("vr").onclick=async()=>{await vDel(l.id);delete offl[l.id];videoBox(l)};
+  }else{
+    vb.innerHTML=`<div class="ph"><div class="em">🎬</div><p>Esta aula ainda não tem vídeo neste aparelho.</p><label class="btn p" style="display:inline-block;cursor:pointer">Adicionar vídeo<input type="file" accept="video/*" id="av" class="hid"></label></div>`;
+    $("av").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+      try{await vPut(l.id,f);offl[l.id]=1;videoBox(l)}catch(x){vb.insertAdjacentHTML("beforeend","<p>Não foi possível guardar o vídeo (espaço insuficiente?).</p>")}};
+  }
+}
+/* nova aula */
+$("fd").innerHTML=SUBJ.map(s=>`<option>${s}</option>`).join("");
+$("fi").innerHTML=AGES.map((a,i)=>`<option value="${i}">${a}</option>`).join("");
+$("add").onclick=()=>{kill();show("form")};
+$("fcan").onclick=()=>{show("home");home()};
+$("fsave").onclick=async()=>{
+  const t=$("ft").value.trim();if(!t){$("ft").focus();return}
+  const id="c"+Date.now(),l={id,t,s:$("fd").value,a:+$("fi").value,d:$("fx").value.trim()||"Aula adicionada por si.",c:1};
+  const f=$("fv").files[0];
+  if(f){try{await vPut(id,f);offl[id]=1}catch(e){}}
+  custom.push(l);ls.set("aa-custom",custom);
+  $("ft").value=$("fx").value=$("fv").value="";show("home");home();
+};
+(async()=>{net();try{(await vKeys()).forEach(k=>offl[k]=1)}catch(e){}home()})();
+</script>
+</body>
+</html>
